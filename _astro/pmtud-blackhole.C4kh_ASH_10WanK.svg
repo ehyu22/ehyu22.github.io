@@ -13,6 +13,11 @@
     .accent-text { fill: #0369A1; }
     .x { stroke: #DC2626; stroke-width: 2.5; }
     text { font-size: 12.5px; }
+    /* ICMP가 되돌아가는 방향으로 점선이 흐른다. 8번(약 5초) 흐르고 멈춘다. 모션 줄이기면 정지 */
+    @keyframes flow { from { stroke-dashoffset: 10; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .icmp, .lost { animation: flow 0.6s linear 8; }
+    }
   </style>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A2230"/></marker>

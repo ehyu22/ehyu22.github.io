@@ -14,6 +14,9 @@
     .aline   { stroke: #0369A1; fill: none; stroke-width: 2; stroke-dasharray: 7 5; }
     .bline   { stroke: #DC2626; fill: none; stroke-width: 2; }
     text     { font-size: 12px; }
+      /* 터널 경로 점선이 진행 방향으로 흐른다. 8번 흐르고 멈춤 */
+    @keyframes flow { from { stroke-dashoffset: 12; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: no-preference) { .aline { animation: flow 0.7s linear 8; } }
   </style>
 
   <text x="480" y="30" text-anchor="middle" class="fg" font-size="18" font-weight="700">패킷 경로와 노드별 MTU</text>
